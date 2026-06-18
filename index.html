@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Special Surprise for You! ✨</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Outfit:wght@300;400;500;600;800&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Global Canvas for Background Particles, Confetti, and Sky Lanterns -->
+  <canvas id="canvas-bg"></canvas>
+
+  <!-- Ambient Sound Control -->
+  <button id="sound-toggle" class="sound-btn" aria-label="Toggle Sound">
+    <i class="fas fa-volume-mute"></i>
+  </button>
+
+  <!-- Main Container -->
+  <main id="app" class="stage-1">
+    
+    <!-- STAGE 1: THE GIFT BOX -->
+    <section id="section-gift" class="stage-section active">
+      <div class="glass-card gift-card">
+        <h1 class="gift-title">A Special Surprise Awaits...</h1>
+        <p class="gift-subtitle">You have received a magical box. Click to unwrap!</p>
+        
+        <div class="gift-box-wrapper">
+          <div class="gift-box" id="gift-box">
+            <div class="box-lid">
+              <div class="box-lid-ribbon"></div>
+            </div>
+            <div class="box-body">
+              <div class="box-body-ribbon"></div>
+            </div>
+            <div class="box-glow"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 2: THE CAKE & CANDLE BLOW -->
+    <section id="section-cake" class="stage-section">
+      <div class="glass-card cake-card">
+        <h2 class="section-title">Make a Wish! 🎂</h2>
+        <p class="instructions-text">Blow into your microphone or click the candles to blow them out!</p>
+        
+        <div class="mic-status-wrapper">
+          <button id="mic-btn" class="mic-btn pulse">
+            <i class="fas fa-microphone"></i>
+          </button>
+          <span id="mic-status">Enable Mic for blowing</span>
+        </div>
+
+        <div class="cake-container">
+          <div class="cake">
+            <div class="candle-glow-room"></div>
+            <!-- Candle 1 -->
+            <div class="candle" id="candle-1">
+              <div class="flame"></div>
+            </div>
+            <!-- Candle 2 -->
+            <div class="candle" id="candle-2">
+              <div class="flame"></div>
+            </div>
+            <!-- Candle 3 -->
+            <div class="candle" id="candle-3">
+              <div class="flame"></div>
+            </div>
+            <!-- Cake Layers -->
+            <div class="cake-layer layer-top">
+              <div class="drip"></div>
+            </div>
+            <div class="cake-layer layer-middle"></div>
+            <div class="cake-layer layer-bottom"></div>
+            <div class="cake-stand"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 3: THE WISHING LETTER -->
+    <section id="section-letter" class="stage-section">
+      <div class="letter-envelope-wrapper">
+        <div class="glass-card letter-card">
+          <div class="letter-ribbon-seal">🎉</div>
+          
+          <div class="letter-content">
+            <h1 class="letter-greeting">Happy Birthday!</h1>
+            <div class="letter-body-text" id="typewriter-text"></div>
+            
+            <!-- Floating Polaroid Album -->
+            <div class="polaroid-gallery">
+              <div class="polaroid" style="--rotation: -5deg;">
+                <div class="polaroid-image img-placeholder-1">
+                  <i class="fas fa-magic"></i>
+                </div>
+                <div class="polaroid-caption">May your days shine bright!</div>
+              </div>
+              <div class="polaroid" style="--rotation: 4deg;">
+                <div class="polaroid-image img-placeholder-2">
+                  <i class="fas fa-gift"></i>
+                </div>
+                <div class="polaroid-caption">Wishes come true!</div>
+              </div>
+            </div>
+
+            <button id="next-to-wishes" class="action-btn">
+              <span>Write a Wish</span> <i class="fas fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 4: SKY LANTERN RELEASE -->
+    <section id="section-sky" class="stage-section">
+      <div class="glass-card sky-card">
+        <h2 class="section-title">Release Your Wish 🌌</h2>
+        <p class="subtitle-text">Write down your secret wish and release it into the starry night sky...</p>
+        
+        <div class="wish-form">
+          <input type="text" id="wish-input" placeholder="I wish for..." maxlength="100" autocomplete="off">
+          <button id="release-btn" class="action-btn glow-btn">
+            <span>Release Lantern</span> <i class="fas fa-paper-plane"></i>
+          </button>
+        </div>
+
+        <div class="wish-tip">
+          <i class="fas fa-info-circle"></i> Every lantern carries your wish up to the cosmos. Feel free to release as many as you'd like!
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

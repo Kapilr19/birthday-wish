@@ -1,0 +1,757 @@
+/* ==========================================================================
+   DESIGN SYSTEM & VARIABLES
+   ========================================================================== */
+:root {
+  --bg-color: #0b0921;
+  --bg-gradient: radial-gradient(circle at center, #14113c 0%, #060515 100%);
+  --accent-gold: #ffd700;
+  --accent-gold-glow: rgba(255, 215, 0, 0.4);
+  --accent-rose: #ff477e;
+  --accent-purple: #8a2be2;
+  --card-bg: rgba(15, 10, 36, 0.65);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --text-primary: #ffffff;
+  --text-secondary: #b3b3cc;
+  --font-main: 'Outfit', sans-serif;
+  --font-cursive: 'Dancing Script', cursive;
+  --transition-smooth: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==========================================================================
+   GLOBAL RESET & STYLES
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-main);
+  background: var(--bg-color);
+  background-image: var(--bg-gradient);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Background Canvas */
+#canvas-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Sound Button */
+.sound-btn {
+  position: absolute;
+  top: 25px;
+  right: 25px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: var(--text-primary);
+  font-size: 1.2rem;
+  cursor: pointer;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  backdrop-filter: blur(10px);
+  transition: var(--transition-smooth);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.sound-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: scale(1.08) rotate(5deg);
+  box-shadow: 0 0 15px var(--accent-gold-glow);
+}
+
+.sound-btn.playing i {
+  animation: music-bounce 1s infinite alternate;
+  color: var(--accent-gold);
+}
+
+/* Main Container Stages */
+#app {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  z-index: 10;
+}
+
+/* Base Stage Section */
+.stage-section {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(30px) scale(0.98);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.stage-section.active {
+  opacity: 1;
+  pointer-events: all;
+  transform: translateY(0) scale(1);
+}
+
+/* ==========================================================================
+   GLASSMORPHIC CARDS
+   ========================================================================== */
+.glass-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  backdrop-filter: blur(15px);
+  border-radius: 24px;
+  padding: 40px;
+  text-align: center;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4),
+              inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  max-width: 550px;
+  width: 100%;
+  z-index: 12;
+  transition: var(--transition-smooth);
+}
+
+.glass-card:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5),
+              0 0 30px rgba(138, 43, 226, 0.15);
+}
+
+/* Action Button */
+.action-btn {
+  background: linear-gradient(135deg, var(--accent-purple), var(--accent-rose));
+  border: none;
+  color: var(--text-primary);
+  font-family: var(--font-main);
+  font-weight: 600;
+  font-size: 1.1rem;
+  padding: 14px 30px;
+  border-radius: 30px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: var(--transition-smooth);
+  box-shadow: 0 8px 20px rgba(255, 71, 126, 0.3);
+  margin-top: 25px;
+}
+
+.action-btn:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 12px 25px rgba(255, 71, 126, 0.5),
+              0 0 15px rgba(255, 255, 255, 0.2);
+}
+
+.action-btn:active {
+  transform: translateY(-1px) scale(0.99);
+}
+
+/* ==========================================================================
+   STAGE 1: GIFT BOX STYLES
+   ========================================================================== */
+.gift-card {
+  max-width: 480px;
+}
+
+.gift-title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+  background: linear-gradient(to right, #ffffff, #dcdcf2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gift-subtitle {
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  margin-bottom: 40px;
+}
+
+/* 3D Gift Box */
+.gift-box-wrapper {
+  perspective: 600px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 220px;
+}
+
+.gift-box {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  animation: box-float 3s ease-in-out infinite;
+  transition: transform 0.5s ease;
+}
+
+.gift-box:hover {
+  transform: scale(1.05) rotateY(15deg);
+}
+
+/* Glowing Background Aura for Box */
+.box-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 160px;
+  height: 160px;
+  background: radial-gradient(circle, var(--accent-gold-glow) 0%, rgba(255, 71, 126, 0.1) 60%, transparent 100%);
+  transform: translate(-50%, -50%) translateZ(-30px);
+  filter: blur(10px);
+  border-radius: 50%;
+  animation: glow-pulse 2s infinite ease-in-out;
+}
+
+.box-lid {
+  position: absolute;
+  width: 150px;
+  height: 35px;
+  background: linear-gradient(135deg, #a29bfe, #6c5ce7);
+  border-radius: 6px;
+  top: -15px;
+  left: -5px;
+  z-index: 10;
+  box-shadow: 0 8px 12px rgba(0, 0, 0, 0.3);
+  transition: transform 1s cubic-bezier(0.85, 0, 0.15, 1), opacity 0.8s ease;
+}
+
+.box-lid-ribbon {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  width: 25px;
+  height: 100%;
+  background: var(--accent-gold);
+  box-shadow: 0 0 5px var(--accent-gold-glow);
+}
+
+.box-lid-ribbon::before {
+  content: '';
+  position: absolute;
+  width: 45px;
+  height: 20px;
+  border: 4px solid var(--accent-gold);
+  border-radius: 50% 50% 0 0;
+  left: 50%;
+  top: -16px;
+  transform: translateX(-50%);
+}
+
+.box-body {
+  position: absolute;
+  width: 140px;
+  height: 120px;
+  background: linear-gradient(135deg, #6c5ce7, #4834d4);
+  border-radius: 0 0 10px 10px;
+  z-index: 5;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+  transition: transform 1s ease, opacity 0.8s ease;
+}
+
+.box-body-ribbon {
+  position: absolute;
+  left: 50%;
+  width: 25px;
+  height: 100%;
+  background: var(--accent-gold);
+  transform: translateX(-50%);
+  box-shadow: inset 0 0 5px rgba(0,0,0,0.2);
+}
+
+/* Unwrap Triggered Classes */
+.gift-box.unwrapped .box-lid {
+  transform: translateY(-120px) rotateZ(35deg) scale(0.8);
+  opacity: 0;
+}
+
+.gift-box.unwrapped .box-body {
+  transform: scale(0);
+  opacity: 0;
+}
+
+.gift-box.unwrapped {
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   STAGE 2: CAKE & CANDLE BLOW
+   ========================================================================== */
+.cake-card {
+  max-width: 580px;
+}
+
+.instructions-text {
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  margin-top: 5px;
+  margin-bottom: 25px;
+}
+
+/* Mic Button Panel */
+.mic-status-wrapper {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 8px 18px;
+  border-radius: 20px;
+  gap: 12px;
+  margin-bottom: 35px;
+}
+
+.mic-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  color: var(--text-primary);
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: var(--transition-smooth);
+}
+
+.mic-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.mic-btn.active {
+  background: var(--accent-rose);
+  box-shadow: 0 0 12px var(--accent-rose);
+}
+
+#mic-status {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+/* CSS 3D/Flat Cake */
+.cake-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 240px;
+  perspective: 800px;
+}
+
+.cake {
+  position: relative;
+  width: 240px;
+  height: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  transform: rotateX(10deg);
+}
+
+/* Cake Stand */
+.cake-stand {
+  width: 270px;
+  height: 16px;
+  background: linear-gradient(to right, #f39c12, #f1c40f, #f39c12);
+  border-radius: 10px;
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+  z-index: 2;
+}
+
+/* Base Cake Layer style */
+.cake-layer {
+  width: 220px;
+  background-size: cover;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+  box-shadow: inset 0 6px 0 rgba(255, 255, 255, 0.15),
+              0 6px 12px rgba(0, 0, 0, 0.2);
+  position: relative;
+  z-index: 3;
+}
+
+.layer-bottom {
+  height: 60px;
+  width: 230px;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  margin-bottom: -4px;
+}
+
+.layer-middle {
+  height: 48px;
+  width: 180px;
+  background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+  z-index: 4;
+  margin-bottom: -2px;
+}
+
+.layer-top {
+  height: 40px;
+  width: 130px;
+  background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+  z-index: 5;
+  margin-bottom: -1px;
+}
+
+/* Frosted Drips */
+.layer-top::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 14px;
+  background: rgba(255, 255, 255, 0.7);
+  top: 0;
+  left: 0;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+  border-bottom-left-radius: 6px;
+  border-bottom-right-radius: 6px;
+}
+
+/* Candles */
+.candle {
+  position: absolute;
+  width: 8px;
+  height: 35px;
+  background: linear-gradient(to right, #ffd3e8, #ff9ebb, #ffd3e8);
+  border-radius: 4px;
+  z-index: 6;
+  bottom: 145px;
+  transition: transform 0.5s ease;
+}
+
+#candle-1 { left: 80px; bottom: 143px; }
+#candle-2 { left: 116px; bottom: 146px; }
+#candle-3 { left: 152px; bottom: 143px; }
+
+/* Candle Flame */
+.flame {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 18px;
+  background: radial-gradient(circle at center, #fff 10%, #f1c40f 40%, #e67e22 70%, transparent 100%);
+  border-radius: 50% 50% 35% 35%;
+  box-shadow: 0 0 10px rgba(241, 196, 15, 0.8);
+  animation: flicker 0.15s infinite alternate;
+  cursor: pointer;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  transform-origin: bottom center;
+}
+
+.candle.extinguished .flame {
+  transform: scale(0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Candles out dim scene */
+.candles-blown-out .cake-card {
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.6),
+              0 0 50px rgba(255, 215, 0, 0.2);
+}
+
+/* ==========================================================================
+   STAGE 3: THE WISHING LETTER
+   ========================================================================== */
+.letter-envelope-wrapper {
+  perspective: 1000px;
+  width: 100%;
+  max-width: 600px;
+  z-index: 12;
+}
+
+.letter-card {
+  max-width: 100%;
+  padding: 50px 30px;
+  position: relative;
+  text-align: left;
+  border-radius: 12px;
+  transform-style: preserve-3d;
+  overflow: hidden;
+}
+
+.letter-ribbon-seal {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  font-size: 2rem;
+  opacity: 0.6;
+}
+
+.letter-content {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.letter-greeting {
+  font-family: var(--font-cursive);
+  font-size: 3.5rem;
+  color: var(--accent-gold);
+  text-shadow: 0 2px 10px rgba(255, 215, 0, 0.2);
+  margin-bottom: 5px;
+  animation: title-shine 3s ease-in-out infinite;
+}
+
+.letter-body-text {
+  font-size: 1.15rem;
+  line-height: 1.7;
+  color: var(--text-primary);
+  min-height: 140px;
+}
+
+.letter-body-text p {
+  margin-bottom: 12px;
+}
+
+/* Floating Polaroid Gallery */
+.polaroid-gallery {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 30px;
+  margin-bottom: 15px;
+}
+
+.polaroid {
+  background: #ffffff;
+  padding: 10px 10px 20px 10px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+  transform: rotate(var(--rotation));
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+  width: 130px;
+  cursor: pointer;
+}
+
+.polaroid:hover {
+  transform: scale(1.18) rotate(0deg) translateY(-10px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+  z-index: 10;
+}
+
+.polaroid-image {
+  width: 110px;
+  height: 100px;
+  background: linear-gradient(135deg, #14113c 0%, #060515 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--accent-gold);
+  font-size: 1.8rem;
+  border-radius: 4px;
+}
+
+.polaroid-caption {
+  font-family: var(--font-cursive);
+  font-size: 0.9rem;
+  color: #333333;
+  text-align: center;
+  margin-top: 10px;
+  font-weight: 700;
+}
+
+.letter-card .action-btn {
+  align-self: center;
+}
+
+/* ==========================================================================
+   STAGE 4: SKY LANTERN RELEASE
+   ========================================================================== */
+.sky-card {
+  max-width: 520px;
+}
+
+.subtitle-text {
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  margin-bottom: 30px;
+}
+
+.wish-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  align-items: center;
+}
+
+#wish-input {
+  width: 100%;
+  padding: 16px 20px;
+  font-family: var(--font-main);
+  font-size: 1.1rem;
+  border-radius: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+  outline: none;
+  text-align: center;
+  transition: var(--transition-smooth);
+}
+
+#wish-input:focus {
+  border-color: var(--accent-rose);
+  background: rgba(255, 255, 255, 0.09);
+  box-shadow: 0 0 15px rgba(255, 71, 126, 0.2);
+}
+
+.glow-btn {
+  margin-top: 10px;
+  width: 100%;
+  max-width: 260px;
+  justify-content: center;
+  background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);
+  color: #1a153b;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(166, 193, 238, 0.3);
+}
+
+.glow-btn:hover {
+  background: linear-gradient(135deg, #ffd3e8 0%, #c4d7f5 100%);
+  box-shadow: 0 12px 25px rgba(166, 193, 238, 0.6),
+              0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+.wish-tip {
+  margin-top: 30px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  line-height: 1.4;
+}
+
+.wish-tip i {
+  color: var(--accent-gold);
+}
+
+/* ==========================================================================
+   ANIMATIONS & KEYFRAMES
+   ========================================================================== */
+
+/* Floating animation for box and components */
+@keyframes box-float {
+  0% { transform: translateY(0px) rotateY(0deg); }
+  50% { transform: translateY(-10px) rotateY(5deg); }
+  100% { transform: translateY(0px) rotateY(0deg); }
+}
+
+/* Aura glowing pulsate */
+@keyframes glow-pulse {
+  0% { transform: translate(-50%, -50%) translateZ(-30px) scale(0.9); opacity: 0.6; }
+  50% { transform: translate(-50%, -50%) translateZ(-30px) scale(1.1); opacity: 1; }
+  100% { transform: translate(-50%, -50%) translateZ(-30px) scale(0.9); opacity: 0.6; }
+}
+
+/* Candle flame flickering */
+@keyframes flicker {
+  0% { transform: translateX(-50%) scale(1) rotate(-1deg); opacity: 0.95; }
+  20% { transform: translateX(-50%) scaleY(1.05) scaleX(0.95) rotate(1deg); opacity: 1; }
+  40% { transform: translateX(-50%) scale(0.98) rotate(-2deg); opacity: 0.9; }
+  60% { transform: translateX(-50%) scaleY(0.95) scaleX(1.05) rotate(2deg); opacity: 0.98; }
+  80% { transform: translateX(-50%) scale(1.02) scaleX(0.98) rotate(-1deg); opacity: 1; }
+  100% { transform: translateX(-50%) scaleY(1.1) scaleX(0.9) rotate(0deg); opacity: 0.92; }
+}
+
+/* Sound button musical note bounce */
+@keyframes music-bounce {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.15); }
+}
+
+/* Elegant gold gradient shine */
+@keyframes title-shine {
+  0% { filter: hue-rotate(0deg); }
+  50% { filter: hue-rotate(15deg) brightness(1.1); }
+  100% { filter: hue-rotate(0deg); }
+}
+
+/* Pulse Animation for buttons/prompts */
+.pulse {
+  animation: element-pulse 1.8s infinite;
+}
+
+@keyframes element-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(255, 255, 255, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE LAYOUTS
+   ========================================================================== */
+@media (max-width: 600px) {
+  .glass-card {
+    padding: 30px 20px;
+    border-radius: 18px;
+  }
+  
+  .gift-title {
+    font-size: 1.8rem;
+  }
+  
+  .letter-greeting {
+    font-size: 2.8rem;
+  }
+  
+  .letter-body-text {
+    font-size: 1rem;
+    min-height: 180px;
+  }
+
+  .polaroid-gallery {
+    gap: 15px;
+  }
+
+  .polaroid {
+    width: 110px;
+    padding: 6px 6px 12px 6px;
+  }
+
+  .polaroid-image {
+    width: 98px;
+    height: 80px;
+    font-size: 1.4rem;
+  }
+  
+  .cake-container {
+    height: 200px;
+  }
+  
+  .cake {
+    transform: scale(0.85) rotateX(10deg);
+  }
+}
